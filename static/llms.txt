@@ -1,0 +1,17 @@
+# Manabi
+
+> A reading-first language-learning app for Chinese, Japanese, Korean, and Hebrew that runs offline in the browser.
+
+Manabi (学び, "learning" in Japanese) helps you learn to read and speak Chinese (Mandarin and Cantonese), Japanese, Korean, and Hebrew. It trains recognition, pronunciation, listening, context, and recall separately, each with its own spaced-repetition schedule, and plays prerecorded native audio. Reading aids include pinyin tone marks, Jyutping, kana and furigana, Hangul with romanization, and vowelled Hebrew written right to left. It is a static progressive web app: there is no account and no server, your data stays in your browser (IndexedDB), and it works offline once installed. Backup files and an optional sync through a private GitHub repository move data between devices. It is free and open source under the MIT licence.
+
+## Links
+
+- [Manabi](https://manabi.raskell.io/): the app
+- [Source code](https://github.com/raskell-io/manabi): GitHub repository
+- [User guide](https://github.com/raskell-io/manabi/blob/main/docs/user-guide.md): how to install and use it
+- [Apps by raskell.io](https://raskell.io/apps/): the Manabi entry among the author's apps
+- [Raffael Schneider](https://raskell.io/about/): the author
+
+## Optional
+
+- [Documentation](https://github.com/raskell-io/manabi/tree/main/docs): architecture, data model, spaced-repetition engine, content and audio pipelines

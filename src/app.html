@@ -4,6 +4,52 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
+		<title>Manabi: reading-first language learning</title>
+		<meta name="description" content="A reading-first language-learning app for Chinese, Japanese, Korean, and Hebrew, with spaced repetition and native audio. Runs offline in the browser." />
+		<meta name="author" content="Raffael Schneider" />
+		<link rel="canonical" href="https://manabi.raskell.io/" />
+		<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Manabi" />
+		<meta property="og:title" content="Manabi: reading-first language learning" />
+		<meta property="og:description" content="A reading-first language-learning app for Chinese, Japanese, Korean, and Hebrew, with spaced repetition and native audio. Runs offline in the browser." />
+		<meta property="og:url" content="https://manabi.raskell.io/" />
+		<meta property="og:image" content="https://manabi.raskell.io/icon-512.png" />
+		<meta name="twitter:card" content="summary" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@type": "SoftwareApplication",
+						"@id": "https://manabi.raskell.io/#app",
+						"name": "Manabi",
+						"description": "A reading-first language-learning app for Chinese, Japanese, Korean, and Hebrew. It trains recognition, pronunciation, listening, context, and recall separately, with spaced repetition and prerecorded native audio. It runs offline in the browser and installs as a PWA.",
+						"url": "https://manabi.raskell.io/",
+						"applicationCategory": "EducationalApplication",
+						"operatingSystem": "Web browser",
+						"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+						"isAccessibleForFree": true,
+						"license": "https://opensource.org/licenses/MIT",
+						"codeRepository": "https://github.com/raskell-io/manabi",
+						"sameAs": ["https://github.com/raskell-io/manabi", "https://raskell.io/apps/"],
+						"inLanguage": "en",
+						"image": "https://manabi.raskell.io/icon-512.png",
+						"author": { "@type": "Person", "@id": "https://raskell.io/#person", "name": "Raffael Schneider", "url": "https://raskell.io/" },
+						"creator": { "@type": "Person", "@id": "https://raskell.io/#person", "name": "Raffael Schneider", "url": "https://raskell.io/" }
+					},
+					{
+						"@type": "WebSite",
+						"@id": "https://manabi.raskell.io/#website",
+						"name": "Manabi",
+						"url": "https://manabi.raskell.io/",
+						"inLanguage": "en",
+						"publisher": { "@id": "https://raskell.io/#person" }
+					}
+				]
+			}
+		</script>
+
 		<!-- Favicons -->
 		<link rel="icon" href="/favicon.ico" sizes="any" />
 		<link rel="icon" type="image/svg+xml" href="/icon.svg" />
@@ -24,6 +70,22 @@
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
+		<!-- Static text for crawlers and readers without JavaScript; removed as soon as scripts run, the app renders below. -->
+		<main id="static-intro" style="max-width: 40rem; margin: 3rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; line-height: 1.5">
+			<h1>Manabi: reading-first language learning</h1>
+			<p>Manabi is a language-learning app for reading and speaking Chinese (Mandarin and Cantonese), Japanese, Korean, and Hebrew.</p>
+			<p>It trains recognition, pronunciation, listening, context, and recall separately, with spaced repetition and prerecorded native audio. Reading aids include pinyin, Jyutping, furigana, Hangul romanization, and vowelled Hebrew.</p>
+			<p>It runs in your browser, works offline, and installs as an app. There is no account, and your data stays on your device.</p>
+			<p>
+				<a href="https://github.com/raskell-io/manabi">Source code</a> ·
+				<a href="/llms.txt">llms.txt</a> ·
+				<a href="https://raskell.io/apps/">More apps</a> ·
+				by <a href="https://raskell.io/" rel="author">Raffael Schneider</a>
+			</p>
+		</main>
+		<script>
+			document.getElementById('static-intro').remove();
+		</script>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>

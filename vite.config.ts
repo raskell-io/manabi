@@ -56,6 +56,9 @@ export default defineConfig({
 				// they're loaded on demand the first time local TTS is used.
 				globIgnores: ['**/ort-*.wasm', '**/onnxruntime-*.wasm'],
 				maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5 MiB for Automerge WASM
+				// Discovery files must reach the network as real text files, never
+				// the app shell the navigation fallback would answer with.
+				navigateFallbackDenylist: [/^\/(robots\.txt|sitemap\.xml|llms\.txt)$/],
 				runtimeCaching: [
 					{
 						// Audio index + vocab word lists: small JSON fetched on demand.

@@ -1,0 +1,7 @@
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: https://manabi.raskell.io/sitemap.xml
+
+# For agents: https://manabi.raskell.io/llms.txt . Made by Raffael Schneider, https://raskell.io/
