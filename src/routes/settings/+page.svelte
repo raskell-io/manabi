@@ -207,7 +207,7 @@
 			{#if offline && offline.cached > 2 && !offlineRun}
 				<button class="action secondary" onclick={() => void dropOffline()}>Remove</button>
 			{/if}
-			<span class="sync-status" class:error={!!offlineError} role="status">
+			<span class="offline-status" class:error={!!offlineError} role="status">
 				{#if offlineRun}Downloading… {offlineRun.done} / {offlineRun.total} files · {(offlineRun.bytes / 1048576).toFixed(1)} MB{:else if offlineError}{offlineError}{:else if offlineReady}Ready offline — {offline?.total} files on this device.{:else if offline && offline.cached > 0}{offline.cached} of {offline.total} files stored.{:else if offline}Not stored yet.{/if}
 			</span>
 		</div>
@@ -596,11 +596,13 @@
 	label.time input {
 		width: auto;
 	}
-	.sync-status {
+	.sync-status,
+	.offline-status {
 		font-size: 0.88rem;
 		color: var(--color-text-muted);
 	}
-	.sync-status.error {
+	.sync-status.error,
+	.offline-status.error {
 		color: var(--color-danger);
 	}
 	.action:disabled {
