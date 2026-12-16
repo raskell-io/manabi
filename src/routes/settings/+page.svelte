@@ -18,6 +18,7 @@
 	import { localModelStatus } from '$lib/inference/local-models';
 	import { ASR_MODELS, asrDevice, hasWebGpu, loadAsr, type AsrModel } from '$lib/inference/providers/asr-local';
 	import { loadNiqqud, NIQQUD_STATUS_KEY } from '$lib/inference/providers/niqqud-local';
+	import { downloadForOffline, offlineStatus, offlineSupported, removeOffline, type OfflineProgress } from '$lib/offline';
 	import { readingOf, toZhScript, zhLangTag, zhScript, ZH_READINGS, ZH_SCRIPTS } from '$lib/chinese';
 
 	let s = $derived($settings);
@@ -39,6 +40,35 @@
 	$effect(() => {
 		if (s.localAsr && gpuAvailable === null) void hasWebGpu().then((ok) => (gpuAvailable = ok));
 	});
+
+	// --- Offline (recordings, dictionary, word lists of the active language) ---
+	/** Rough download size per language: recordings + dictionary. */
+	const OFFLINE_SIZE: Record<Language, string> = { zh: '≈ 50 MB', yue: '≈ 35 MB', ja: '≈ 40 MB', ko: '≈ 15 MB', he: '≈ 6 MB' };
+	const offlineLang = $derived(s.activeLanguage);
+	let offline = $state<{ cached: number; total: number } | null>(null);
+	let offlineRun = $state<OfflineProgress | null>(null);
+	let offlineError = $state('');
+	$effect(() => {
+		const lang = offlineLang;
+		offline = null;
+		if (offlineSupported()) void offlineStatus(lang).then((st) => { if (lang === offlineLang) offline = st; }).catch(() => {});
+	});
+	async function saveOffline() {
+		const lang = offlineLang;
+		offlineError = '';
+		try {
+			await downloadForOffline(lang, (p) => (offlineRun = p));
+		} catch (e) {
+			offlineError = e instanceof Error ? e.message : String(e);
+		}
+		offlineRun = null;
+		offline = await offlineStatus(lang).catch(() => null);
+	}
+	async function dropOffline() {
+		await removeOffline(offlineLang);
+		offline = await offlineStatus(offlineLang).catch(() => null);
+	}
+	const offlineReady = $derived(!!offline && offline.total > 0 && offline.cached === offline.total);
 
 	// --- Sync ---
 	const syncConfigured = $derived(isSyncConfigured(s));
@@ -164,6 +194,26 @@
 			</button>
 		{/each}
 	</div>
+</section>
+
+<section class="group">
+	<h2>Offline</h2>
+	<p class="muted">Reviews, reading and your progress always work offline. To also hear recordings and look up words without a connection — on a plane, say — store {LANGUAGES.find((l) => l.code === offlineLang)?.name}'s recordings, dictionary and word lists on this device ({OFFLINE_SIZE[offlineLang]}).</p>
+	{#if offlineSupported()}
+		<div class="backup-row">
+			<button class="action" onclick={() => void saveOffline()} disabled={!!offlineRun || offlineReady}>
+				<Download size={16} /> {offlineReady ? 'Stored' : offline && offline.cached > 0 ? 'Finish download' : 'Download for offline'}
+			</button>
+			{#if offline && offline.cached > 2 && !offlineRun}
+				<button class="action secondary" onclick={() => void dropOffline()}>Remove</button>
+			{/if}
+			<span class="sync-status" class:error={!!offlineError} role="status">
+				{#if offlineRun}Downloading… {offlineRun.done} / {offlineRun.total} files · {(offlineRun.bytes / 1048576).toFixed(1)} MB{:else if offlineError}{offlineError}{:else if offlineReady}Ready offline — {offline?.total} files on this device.{:else if offline && offline.cached > 0}{offline.cached} of {offline.total} files stored.{:else if offline}Not stored yet.{/if}
+			</span>
+		</div>
+	{:else}
+		<p class="muted">This browser can't store data for offline use.</p>
+	{/if}
 </section>
 
 <section class="group">

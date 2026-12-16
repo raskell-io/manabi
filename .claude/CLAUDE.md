@@ -41,6 +41,9 @@ src/lib/
   exercises/  templates.ts (Exercise shape) · generate.ts (buildExercise + distractors)
   inference/  types.ts · router.ts · local-models.ts · providers/{tts-local,openai}.ts
   audio.ts    synthesize → blob cache → play
+  offline.ts  Settings → Offline: stores a language's audio packs, dict shards and word lists in the SW runtime caches
+              (names/URLs must match vite.config.ts runtimeCaching; packs are CacheFirst + rangeRequests). The SPA shell
+              is precached via SvelteKitPWA `kit.adapterFallback` — without it a reload offline has no page
   sync.ts     GitHub Contents-API sync of the backup snapshot (runSync pure over SyncIO); with settings.syncMarkdown also content/<lang>/{items,passages}.md (content-md.ts: render/parse, per-section hash → only hand-edited sections apply back, never deletes)
   strokes.ts  drawing-pad data: bundled static/strokes/{zh,ja}/<hex>.json (strokes-index.ts) else pinned jsDelivr CDN; yue uses zh's set (some colloquial characters have none → NoStrokeData)
   cantonese.ts Cantonese (yue): colloquial Hong Kong Traditional, stored as such (the zh script option never applies);

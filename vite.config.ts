@@ -30,6 +30,10 @@ export default defineConfig({
 		sveltekit(),
 		SvelteKitPWA({
 			registerType: 'autoUpdate',
+			// The SPA shell: adapter-static writes index.html after the service
+			// worker is generated, so it must be named here to be precached —
+			// without it a reload with no connection has no page to show.
+			kit: { adapterFallback: 'index.html', spa: { fallbackMapping: '/' } },
 			manifest: {
 				id: '/',
 				name: 'Manabi — Language Learning',
@@ -58,6 +62,7 @@ export default defineConfig({
 				maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5 MiB for Automerge WASM
 				// Discovery files must reach the network as real text files, never
 				// the app shell the navigation fallback would answer with.
+				navigateFallback: '/',
 				navigateFallbackDenylist: [/^\/(robots\.txt|sitemap\.xml|llms\.txt)$/],
 				runtimeCaching: [
 					{
@@ -74,11 +79,24 @@ export default defineConfig({
 					{
 						// Dictionary shards (tap-a-word lookup): fetched as words are
 						// tapped, kept so lookups work offline afterwards.
-						urlPattern: /\/dict\/(index|[a-z]{2}\/\d+)\.json$/,
+						urlPattern: /\/dict\/(index|[a-z]{2,3}\/\d+)\.json$/,
 						handler: 'StaleWhileRevalidate',
 						options: {
 							cacheName: 'manabi-dict',
-							expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 90 }
+							expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 90 }
+						}
+					},
+					{
+						// Recorded audio packs. Filled whole by "Download for offline"
+						// (lib/offline.ts); the <audio> element asks for byte ranges,
+						// which rangeRequests answers from the cached file. A pack not
+						// downloaded passes through to the network (a 206 isn't cached).
+						urlPattern: /\/audio\/packs\/[^/]+\.(webm|m4a)$/,
+						handler: 'CacheFirst',
+						options: {
+							cacheName: 'manabi-audio',
+							rangeRequests: true,
+							cacheableResponse: { statuses: [200] }
 						}
 					},
 					{
