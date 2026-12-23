@@ -18,7 +18,7 @@ What's in the repo for this:
 - **`static/_redirects`** — `/* /index.html 200`, the SPA fallback (classic Pages
   honors 200-rewrites). The build emits `index.html` as the shell
   (`svelte.config` `fallback: 'index.html'`).
-- **`.nvmrc`** — pins Node 22 for the Cloudflare build.
+- **`.nvmrc`** — pins Node 24 for the Cloudflare build.
 - **`.github/workflows/ci.yml`** — `npm run check` (0/0) + `npm test` + build on
   every push/PR (quality gate; independent of deploy).
 
@@ -31,7 +31,7 @@ What's in the repo for this:
    - **Build command:** `npm run build`
    - **Build output directory:** `build`
    - **Root directory:** `/`
-   - Node 22 is read from `.nvmrc`; if a build picks an older Node, add an env var
+   - Node 24 is read from `.nvmrc`; if a build picks an older Node, add an env var
      `NODE_VERSION=22`.
 3. **Save and Deploy** → live at `https://<project>.pages.dev`; every push to
    `main` redeploys automatically.
