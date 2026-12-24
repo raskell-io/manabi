@@ -1,6 +1,10 @@
 <div align="center">
 
-<h1>学 Manabi</h1>
+<p align="center">
+  <a href="https://manabi.raskell.io">
+    <img src=".github/assets/banner.png" alt="Manabi, language learning: Learn to read and speak five languages." width="100%">
+  </a>
+</p>
 
 <p><em>A local-first, reading-first language learning app.</em><br>
 <em>Recognize. Pronounce. Understand. Recall. No handwriting, no mascot guilt.</em></p>
