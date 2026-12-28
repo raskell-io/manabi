@@ -22,9 +22,9 @@ notes app: durable local state, a flashcard scheduler, and a human-in-the-loop A
 | On-device ML | **`@huggingface/transformers`** (MMS TTS, Whisper ASR) | Korean text-to-speech (the only MMS voice with an ONNX port; other languages use the [prerecorded audio](./audio.md)) and opt-in offline speech recognition for pronunciation scoring ([SRS](./srs.md#pronunciation-scoring-asr)), on WebGPU when there's a real GPU, else WASM |
 | Hebrew vowels | **`onnxruntime-web`** (direct dependency, pinned to the version transformers.js uses, so there is one copy) | Opt-in on-device niqqud with Dicta's DictaBERT menaked (INT8 ONNX, WASM), cached in the Cache API ([AI workbench](./ai-workbench.md#other-router-tasks-hebrew-diacritization-annotation--transcription)) |
 | Chinese script | **`opencc-js`** (lazily loaded) | Display conversion Simplified → Traditional (Taiwan / Hong Kong); content stays Simplified. Also turns Cantonese speech-recognition output into Hong Kong Traditional (`toHongKong`) |
-| Tooling | **mise**, **vitest**, **Playwright**, **svelte-check**, **TypeScript** | Reproducible Node 22, unit tests, browser tests, strict typing |
+| Tooling | **mise**, **vitest**, **Playwright**, **svelte-check**, **TypeScript** | Reproducible Node 24, unit tests, browser tests, strict typing |
 
-Runtime: **Node 22** (pinned in `mise.toml` and `.nvmrc`). The build target is `esnext`
+Runtime: **Node 24** (pinned in `mise.toml` and `.nvmrc`). The build target is `esnext`
 because top-level-await and WASM (Automerge) need a modern target.
 
 ## The big picture
